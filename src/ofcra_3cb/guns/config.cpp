@@ -8,12 +8,17 @@ class CfgPatches
 		{
 
 		};
+		weapons[]=
+		{
+			"OFCRA_M79_Pistol"
+		};
 
 		requiredAddons[]=
 		{
 			"UK3CB_Factions_Weapons",
 			"UK3CB_Factions_Weapons2",
 			"uk3cb_factions_lfr",
+			"UK3CB_Factions_M79",
 		};
 	};
 };
@@ -146,5 +151,22 @@ class CfgWeapons
 			"\A3\characters_f\common\data\ghillie2_co.paa"
 		};
 	}
+
+	// M79 copy that goes in the handgun (pistol) slot, so a rifleman can carry it as a secondary.
+	// Same model, magazines and ballistics as the 3CB M79 (UK3CB_M79 -> rhs_weap_m79); only the slot,
+	// reload gesture and naming change. type=2 is what puts a weapon in the handgun slot.
+	class UK3CB_M79;
+	class OFCRA_M79_Pistol : UK3CB_M79
+	{
+		author="OFCRA Wombat";
+		scope=2;
+		scopeArsenal=2;
+		baseWeapon="OFCRA_M79_Pistol";
+		displayName="M79 Grenade Launcher (Sidearm)";
+		descriptionShort="M79 40mm grenade launcher carried in the pistol slot";
+		type=2;
+		reloadAction="GestureReloadPistol";
+		handAnim[]={};
+	};
 
 };
